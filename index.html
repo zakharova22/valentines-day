@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveOS Uptime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true">
+    <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+  </div>
+  <div class="terminal">
+    <header class="terminal-header">
+      <div class="window-controls">
+        <span class="btn btn-close" id="btn-close" title="Close"></span>
+        <span class="btn btn-minimize" id="btn-minimize" title="Minimize"></span>
+        <span class="btn btn-maximize" id="btn-maximize" title="Maximize"></span>
+      </div>
+      <span class="window-title">love@heart — LoveOS v1.0 — Uptime Monitor</span>
+    </header>
+    <div class="terminal-body">
+      <div class="output">
+        <p class="prompt"><span class="user">love</span><span class="at">@</span><span class="host">heart</span>:<span class="path">~</span>$ cat /etc/loveos/version</p>
+        <p class="output-line">LoveOS 1.0 (forever) — Built with 💘</p>
+        <br>
+        <p class="prompt"><span class="user">love</span><span class="at">@</span><span class="host">heart</span>:<span class="path">~</span>$ uptime</p>
+        <p class="output-line uptime-line" id="uptime-clickable">
+          <span class="uptime-label">System uptime:</span>
+          <span class="uptime-value" title="Click for 💕">
+            <span id="years">0</span>y
+            <span id="days">0</span>d
+            <span id="hours">00</span>h
+            <span id="minutes">00</span>m
+            <span id="seconds" class="seconds">00</span>s
+          </span>
+        </p>
+        <p class="output-line uptime-ascii">
+          <div id="uptime-ascii" class="heart-svg">
+          <svg viewBox="0 0 64 56" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 50.5l-2.5-2.3C12.5 35.5 4 28 4 18.5 4 12 9 8 14.5 8c4 0 7.8 2 10.5 5.2C27.7 10 31.5 8 35.5 8 41 8 46 12 46 18.5c0 9.5-8.5 17-25.5 29.7L32 50.5z"/>
+          </svg>
+        </div>
+        </p>
+        <br>
+        <p class="prompt hint-line"><span class="user">love</span><span class="at">@</span><span class="host">heart</span>:<span class="path">~</span>$ <span class="hint-text">← type <code>help</code> and press Enter for more</span></p>
+        <br>
+        <div class="actions">
+          <button type="button" class="btn-action" id="toggle-logs" title="View system logs">cat /var/log/love.log</button>
+          <button type="button" class="btn-action" id="copy-uptime" title="Copy uptime to clipboard">Copy uptime</button>
+        </div>
+        <div class="logs hidden" id="logs">
+          <p class="prompt"><span class="user">love</span><span class="at">@</span><span class="host">heart</span>:<span class="path">~</span>$ cat /var/log/love.log</p>
+          <div class="log-entries" id="log-entries"></div>
+        </div>
+      </div>
+      <div class="input-line" id="input-line">
+        <span class="prompt"><span class="user">love</span><span class="at">@</span><span class="host">heart</span>:<span class="path">~</span>$</span>
+        <input type="text" class="command-input" id="command-input" autocomplete="off" spellcheck="false" placeholder="try 'help' — press Enter" maxlength="64">
+        <span class="cursor"></span>
+      </div>
+      <p class="input-hint">Type <code>help</code> for commands</p>
+    </div>
+  </div>
+  <div class="hearts-container" id="hearts-container"></div>
+  <script src="main.js"></script>
+</body>
+</html>
